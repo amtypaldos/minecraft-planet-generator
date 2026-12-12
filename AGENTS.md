@@ -13,6 +13,8 @@ A Minecraft Bedrock add-on ("Planet Generator"). Each planet is an item; using i
 | `packs/planet_generator/` | Behavior pack: `manifest.json`, `scripts/main.js`, `items/space_*.json` |
 | `packs/planet_generator_rp/` | Resource pack: icons and `textures/item_texture.json` |
 | `packs/world_{behavior,resource}_packs.json` | Pack registration, mounted read-only into the Docker world |
+| `packs/planet_generator/scripts/blocks.js` | Block list for the form dropdown; no Minecraft imports |
+| `packs/tests/` | pytest and `node --test` tests |
 | `packs/add_planet.py` | Planet CRUD: CLI and the library the TUI imports |
 | `packs/tui.py` | Textual TUI over `add_planet.py` |
 | `packs/gen_planet_textures.py` | Hand-tuned icons, Sun to Neptune only |
@@ -40,7 +42,7 @@ uv run build.py
 docker compose restart          # apply pack changes (works from packs/ or root)
 ```
 
-There are no tests, linter or type checker. To verify a change, build or restart the server and try it in game; `docker logs bedrock-planets` shows script errors.
+Tests, from `packs/`: `uv run --with pytest pytest tests` and `node --test tests/blocks.test.mjs`. There is no linter or type checker, and nothing tests in game: build or restart the server and try it in game; `docker logs bedrock-planets` shows script errors.
 
 ## How a planet is stored
 
@@ -58,7 +60,8 @@ Use `add_planet.py` rather than editing these by hand. It also bumps the resourc
 ## Script API
 
 - `@minecraft/server` 2.6.0 and `@minecraft/server-ui` 2.0.0, pinned in the behavior pack manifest.
-- The **Beta APIs** experiment must be on. On mobile it can only be set at world creation.
+- Both versions are stable, so by Microsoft's docs the **Beta APIs** experiment is not needed, and Realms can't use experimental APIs. Untested in game; local and server setup still turn it on.
+- No gravity blocks in `BLOCK_CHOICES`: a hollow sphere would collapse.
 - Register commands in `system.beforeEvents.startup`; handle item use in `world.afterEvents.itemUse`.
 - Generation runs through `system.runJob()` generators. Keep large block loops yielding.
 - Shell thickness is 2; maximum radius is 150, enforced in `main.js` and the TUI but not the CLI.
@@ -73,15 +76,13 @@ Use `add_planet.py` rather than editing these by hand. It also bumps the resourc
 
 ## Known issues
 
-Found by reading the code (the first was also reproduced). Remove entries as they are fixed.
+Found by reading the code (the first was also reproduced). `README.md` gives a workaround for it. Remove entries as they are fixed.
 
-- `install.sh` runs `uv run packs/main.py` from the root, where `nbtlib` is not resolved, so the Beta APIs step fails. In Docker mode the script exits with the server stopped. The restore steps in `README.md` have the same command.
+- `install.sh` runs `uv run packs/main.py` from the root, where `nbtlib` is not resolved, so the Beta APIs step fails. In Docker mode the script exits with the server stopped. Use `uv run --project packs`.
 - `install.sh` says it reads `.env`, but only Docker Compose does. Export `LEVEL_NAME` when running the script.
-- The behavior pack's dependency on the resource pack stays at version `[1, 0, 0]`; neither `version.py` nor `add_planet.py` updates it.
 - `--edit` (CLI or TUI) always regenerates the icon with the generic renderer, replacing a hand-tuned one even for a radius-only change.
 - Clearing "Ring block" in the TUI edit form keeps the old rings; there is no way to remove them.
 - Re-running `install.sh --server-dir` after a release leaves the old UUID entries in the world pack lists.
-- The READMEs say there are ten planets; there are 16.
 
 ---
 
