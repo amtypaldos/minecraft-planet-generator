@@ -1,5 +1,6 @@
 import { world, system, CommandPermissionLevel, CustomCommandParamType } from '@minecraft/server';
 import { ModalFormData } from '@minecraft/server-ui';
+import { blockOptions } from './blocks.js';
 
 const SHELL_THICKNESS = 2;
 const MAX_RADIUS = 150;
@@ -80,19 +81,19 @@ function spawnPlanet(player, radius, blockId, ringBlockId) {
 }
 
 function showPlanetForm(player, config) {
+  const blocks = blockOptions(config.block);
+  const ringBlocks = config.ringBlock !== undefined ? blockOptions(config.ringBlock) : undefined;
   const form = new ModalFormData()
     .title(config.name)
-    .textField('Planet block', config.block, { defaultValue: config.block });
-  if (config.ringBlock !== undefined) {
-    form.textField('Ring block', config.ringBlock, { defaultValue: config.ringBlock });
+    .dropdown('Planet block', blocks, { defaultValueIndex: 0 });
+  if (ringBlocks) {
+    form.dropdown('Ring block', ringBlocks, { defaultValueIndex: 0 });
   }
   form.show(player)
     .then(result => {
       if (result.canceled) return;
-      const block = (result.formValues[0] || config.block).trim();
-      const ringBlock = config.ringBlock !== undefined
-        ? (result.formValues[1] || config.ringBlock).trim()
-        : undefined;
+      const block = blocks[result.formValues[0]];
+      const ringBlock = ringBlocks?.[result.formValues[1]];
       spawnPlanet(player, config.radius, block, ringBlock);
     })
     .catch(err => console.error('[Planet] Form error:', String(err)));
