@@ -28,6 +28,7 @@ TEXTURES_DIR  = RP_DIR   / "textures" / "items"
 MAIN_JS       = BP_DIR   / "scripts"  / "main.js"
 TEXTURE_JSON  = RP_DIR   / "textures" / "item_texture.json"
 RP_MANIFEST   = RP_DIR   / "manifest.json"
+BP_MANIFEST   = BP_DIR   / "manifest.json"
 WORLD_RP_JSON = PACK_DIR / "world_resource_packs.json"
 
 # Approximate colors for common block names
@@ -207,6 +208,11 @@ def bump_rp_version() -> str:
     v[2] += 1
     manifest["header"]["version"] = v
     RP_MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n")
+    bp = json.loads(BP_MANIFEST.read_text())
+    for dep in bp["dependencies"]:
+        if "uuid" in dep:
+            dep["version"] = v
+    BP_MANIFEST.write_text(json.dumps(bp, indent=2) + "\n")
     world_rp = json.loads(WORLD_RP_JSON.read_text())
     world_rp[0]["version"] = v
     WORLD_RP_JSON.write_text(json.dumps(world_rp) + "\n")

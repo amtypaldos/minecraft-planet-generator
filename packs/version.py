@@ -45,6 +45,7 @@ def rotate_uuids(new_version: list[int]) -> None:
     for dep in bp.get("dependencies", []):
         if "uuid" in dep and "module_name" not in dep:
             dep["uuid"] = new_rp_uuid
+            dep["version"] = new_version
     BP_MANIFEST.write_text(json.dumps(bp, indent=2) + "\n")
 
     rp = json.loads(RP_MANIFEST.read_text())
