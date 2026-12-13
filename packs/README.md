@@ -62,7 +62,15 @@ uv run version.py patch              # or: minor, major, or a number like 1.3.0
 git push origin main vX.Y.Z          # the command above prints this line
 ```
 
-`version.py` raises the version, gives the packs new IDs, commits and tags. It won't run if you have uncommitted or untracked files. Pushing the tag makes GitHub build the `.mcaddon` and publish it on the Releases page.
+**Pre-release:** a tag with a hyphen, such as `v1.3.0-beta.1`, is published as a pre-release. `version.py` only makes plain `X.Y.Z` tags, so run it, then rename the tag before pushing:
+
+```bash
+uv run version.py 1.3.0
+git tag v1.3.0-beta.1 && git tag -d v1.3.0
+git push origin main v1.3.0-beta.1
+```
+
+`version.py` raises the version, gives the packs new IDs, commits and tags. It won't run if you have uncommitted or untracked files. Pushing a tag makes GitHub build the `.mcaddon` and publish it on the Releases page.
 
 ## What's in here
 

@@ -70,6 +70,7 @@ Use `add_planet.py` rather than editing these by hand. It also bumps the resourc
 
 `uv run version.py patch|minor|major|X.Y.Z`, then `git push origin main vX.Y.Z`.
 
+- A tag containing a hyphen (`vX.Y.Z-beta.N`) is published as a pre-release. `version.py` can't create one: run it with `X.Y.Z`, then replace its tag before pushing.
 - It commits and tags by itself. Do not run it unless asked to release.
 - It refuses to run if anything but the manifests and world JSON files shows in `git status`, untracked files included.
 - Header UUIDs rotate on every release so mobile accepts the update. Do not hardcode them elsewhere. Module UUIDs stay fixed.

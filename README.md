@@ -27,7 +27,7 @@ It comes with 16 planets: the Sun, the eight planets, and seven dwarf planets an
 
 ## Play on Nintendo Switch
 
-> **Not tested yet.** These steps are based on Minecraft's documentation and haven't been tried on a Switch.
+> **Pre-release, not tested yet.** Switch support is in [1.3.0-beta.1](https://github.com/amtypaldos/minecraft-planet-generator/releases/tag/v1.3.0-beta.1). These steps are based on Minecraft's documentation and haven't been tried on a Switch.
 
 A Switch can't open `.mcaddon` files. Instead, you set up the world on another device, put it on a Realm, and join from the Switch.
 
@@ -35,15 +35,13 @@ A Switch can't open `.mcaddon` files. Instead, you set up the world on another d
 
 **Realm owner, on the PC or phone:**
 
-1. Follow steps 1–3 and 5–6 of [Play on Windows or mobile](#play-on-windows-or-mobile). Leave **Beta APIs off**, because Realms don't support experimental features.
+1. Download `planet-generator-1.3.0.mcaddon` from [the 1.3.0-beta.1 pre-release](https://github.com/amtypaldos/minecraft-planet-generator/releases/tag/v1.3.0-beta.1), then follow steps 2–3 and 5–6 of [Play on Windows or mobile](#play-on-windows-or-mobile). Leave **Beta APIs off**, because Realms don't support experimental features.
 2. In the new world, try one planet to check it works.
 3. **Download a backup of your Realm's current world.** The next step replaces it.
 4. In the Realm settings, replace the Realm world with your new world.
 5. Invite the Switch players.
 
 **Switch players:** join the Realm and accept the resource pack when asked.
-
-The block dropdown is in versions after 1.2.2. Version 1.2.2 has a text box instead.
 
 ## How to play
 
@@ -61,7 +59,7 @@ The block dropdown is in versions after 1.2.2. Version 1.2.2 has a text box inst
 | Phone or tablet | Long-press |
 | Nintendo Switch | `ZL` |
 
-A form opens. Pick a block, or keep the one already chosen, and confirm.
+A form opens. Pick a block, or keep the one already chosen, and confirm. In 1.3.0 you pick from a dropdown; in 1.2.2 you type the block name.
 
 **Custom sizes.** Operators with cheats on can build any sphere with a command:
 

@@ -20,3 +20,5 @@ jobs:
         with:
           files: "*.mcaddon"
           generate_release_notes: true
+          # A tag with a hyphen, such as v1.3.0-beta.1, is a pre-release.
+          prerelease: ${{ contains(github.ref_name, '-') }}
