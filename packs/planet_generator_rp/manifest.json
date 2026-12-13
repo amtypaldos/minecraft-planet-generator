@@ -3,11 +3,11 @@
   "header": {
     "name": "Planet Generator RP",
     "description": "Item textures for Planet Generator planets",
-    "uuid": "d6242f13-8124-4598-9262-d9fbcc646cac",
+    "uuid": "f4c65081-f26a-46db-80a5-c79785a6826a",
     "version": [
       1,
-      2,
-      2
+      3,
+      0
     ],
     "min_engine_version": [
       1,

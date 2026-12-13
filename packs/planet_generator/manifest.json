@@ -3,11 +3,11 @@
   "header": {
     "name": "Planet Generator",
     "description": "Generates hollow sphere planets via items or /space:planet command",
-    "uuid": "20116bc8-16c7-44a7-8732-76b59d660acb",
+    "uuid": "271e4929-8203-4e74-a2c3-897fa52c3618",
     "version": [
       1,
-      2,
-      2
+      3,
+      0
     ],
     "min_engine_version": [
       1,
@@ -38,11 +38,11 @@
       "version": "2.0.0"
     },
     {
-      "uuid": "d6242f13-8124-4598-9262-d9fbcc646cac",
+      "uuid": "f4c65081-f26a-46db-80a5-c79785a6826a",
       "version": [
         1,
-        2,
-        2
+        3,
+        0
       ]
     }
   ]
